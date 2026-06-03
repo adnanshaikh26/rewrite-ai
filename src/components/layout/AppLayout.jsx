@@ -1,10 +1,13 @@
 import { MODE_LIST } from '../../constants/modes.js';
+import { useRewriteShortcut } from '../../hooks/useRewriteShortcut.js';
 import Footer from './Footer.jsx';
 import Header from './Header.jsx';
 import InputPanel from '../panels/InputPanel.jsx';
 import OutputPanel from '../panels/OutputPanel.jsx';
 
 export default function AppLayout() {
+  useRewriteShortcut();
+
   return (
     <div className="flex min-h-screen flex-col bg-mesh">
       <Header />

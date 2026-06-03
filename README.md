@@ -2,16 +2,22 @@
 
 AI-powered writing assistant built with React, Tailwind CSS, and Google Gemini.
 
-## Features (roadmap)
+## Features
 
-- AI text paraphrasing
-- Grammar correction
-- Tone conversion (Professional, Casual, Friendly, Academic, Technical)
-- Shorten and expand text
+- AI text paraphrasing, grammar correction, tone shift, shorten, expand (Gemini)
 - Copy rewritten text
 - Word and character counter
 - Dark mode
 - Responsive two-panel layout
+
+## API integration
+
+The app calls Gemini from the browser using `VITE_GEMINI_API_KEY` and `VITE_GEMINI_MODEL` (see `.env.example`). Prompts live in `src/services/promptTemplates.js`; HTTP calls in `src/services/geminiClient.js`; orchestration in `src/services/rewriteService.js`. Use `useRewrite()` or `useApp().runRewrite` from components under `AppProvider`.
+
+## Roadmap
+
+- Secure backend proxy for API keys (production)
+- History, streaming, tests/CI
 
 ## Prerequisites
 

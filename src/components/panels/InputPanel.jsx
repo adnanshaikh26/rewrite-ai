@@ -1,37 +1,28 @@
-import { useState } from 'react';
 import { MAX_INPUT_CHARS } from '../../constants/limits.js';
-import { MODE_LIST } from '../../constants/modes.js';
+import { useApp } from '../../hooks/useApp.js';
 import { useTextStats } from '../../hooks/useTextStats.js';
-import PrimaryButton from '../controls/PrimaryButton.jsx';
+import ActionToolbar from '../controls/ActionToolbar.jsx';
+import ModeTabs from '../controls/ModeTabs.jsx';
+import ToneSelector from '../controls/ToneSelector.jsx';
 import TextArea from '../editor/TextArea.jsx';
 import TextCounter from '../editor/TextCounter.jsx';
-import Button from '../ui/Button.jsx';
 import PanelHeader from './PanelHeader.jsx';
 
 export default function InputPanel() {
-  const [inputText, setInputText] = useState('');
+  const { inputText, setInputText, isLoading } = useApp();
   const { words, characters } = useTextStats(inputText);
-
-  const handleClear = () => setInputText('');
 
   return (
     <section className="panel-card flex min-h-[360px] flex-col md:min-h-[520px]">
       <PanelHeader title="Your text" badge="Input" />
-      <div className="flex flex-1 flex-col gap-3 p-4 sm:p-5">
-        <div className="flex flex-wrap gap-1.5">
-          {MODE_LIST.map((mode) => (
-            <span
-              key={mode.id}
-              className="rounded-md bg-surface-muted px-2 py-1 text-xs font-medium text-secondary"
-            >
-              {mode.label}
-            </span>
-          ))}
-        </div>
+      <div className="flex flex-1 flex-col gap-4 p-4 sm:p-5">
+        <ModeTabs />
+        <ToneSelector />
         <TextArea
           value={inputText}
           onChange={(e) => setInputText(e.target.value)}
           maxLength={MAX_INPUT_CHARS}
+          disabled={isLoading}
           label="Your text"
         />
         <div className="flex flex-col gap-3 border-t border-[var(--border-default)] pt-3 sm:flex-row sm:items-center sm:justify-between">
@@ -40,14 +31,7 @@ export default function InputPanel() {
             characters={characters}
             maxChars={MAX_INPUT_CHARS}
           />
-          <div className="flex gap-2">
-            <Button variant="ghost" size="sm" onClick={handleClear} disabled={!inputText}>
-              Clear
-            </Button>
-            <PrimaryButton disabled={!inputText.trim()}>
-              Rewrite
-            </PrimaryButton>
-          </div>
+          <ActionToolbar />
         </div>
       </div>
     </section>
